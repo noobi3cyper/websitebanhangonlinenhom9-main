@@ -1,0 +1,242 @@
+/* =========================================
+   1. CSS VARIABLES (THEME CONFIGURATION)
+========================================= */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --bg-main: #ffffff;
+    --bg-light: #f3f4f6;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --transition: all 0.3s ease;
+
+    /* Badge Colors */
+    --color-pass: #10b981;
+    --color-service: #f59e0b;
+    --color-review: #3b82f6;
+    --color-official: #6366f1;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text-main); background-color: var(--bg-main); line-height: 1.5; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* BỎ NÚT TĂNG GIẢM TRONG INPUT NUMBER */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* =========================================
+   3. UTILITY CLASSES
+========================================= */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; border: none; transition: var(--transition); text-align: center; font-family: inherit; }
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-block { display: block; width: 100%; }
+.section-padding { padding: 4rem 0; }
+.section-title { font-size: 1.75rem; margin-bottom: 2rem; font-weight: 700; }
+.bg-light { background-color: var(--bg-light); }
+
+/* =========================================
+   4. LAYOUT COMPONENTS
+========================================= */
+.header { position: fixed; top: 0; left: 0; right: 0; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); z-index: 1000; }
+.header-container { display: flex; align-items: center; justify-content: space-between; height: 70px; position: relative; }
+.logo a { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo span { color: var(--primary-color); }
+.nav-menu ul { display: flex; gap: 1.5rem; }
+.nav-menu a { font-weight: 500; color: var(--text-muted); transition: var(--transition); font-size: 0.95rem; }
+.nav-menu a:hover, .nav-menu a.active { color: var(--primary-color); }
+.header-actions { display: flex; align-items: center; gap: 1.25rem; }
+
+.mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; padding: 5px; }
+
+.search-container { position: relative; }
+.search-dropdown { position: absolute; top: 150%; right: 0; background: var(--bg-main); padding: 10px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); display: flex; gap: 8px; width: 320px; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: var(--transition); z-index: 1000; }
+.search-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+.search-dropdown input { flex: 1; padding: 10px 15px; border: 1px solid var(--border-color); border-radius: 999px; outline: none; font-family: inherit; }
+.search-dropdown input:focus { border-color: var(--primary-color); }
+.search-dropdown button { background: var(--primary-color); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; transition: var(--transition); }
+.search-dropdown button:hover { background: var(--primary-hover); transform: scale(1.05); }
+
+.mobile-search-wrapper { display: none; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+.mobile-search-wrapper .search-bar { background-color: var(--bg-light); border-radius: 999px; padding: 0.5rem 1rem; display: flex; align-items: center; }
+.mobile-search-wrapper .search-bar input { border: none; background: transparent; outline: none; flex: 1; }
+.mobile-search-wrapper .search-bar button { background: none; border: none; cursor: pointer; color: var(--text-muted); }
+
+.cart-icon { position: relative; cursor: pointer; font-size: 1.25rem; transition: var(--transition); }
+.cart-icon:hover { color: var(--primary-color); }
+.user-dropdown-container { position: relative; }
+.user-icon-btn { background: none; border: none; font-size: 1.25rem; color: var(--text-main); cursor: pointer; padding: 5px; transition: var(--transition); }
+.user-icon-btn:hover { color: var(--primary-color); }
+.user-dropdown-menu { position: absolute; top: calc(100% + 10px); right: 0; background-color: var(--bg-main); width: 300px; box-shadow: var(--shadow-lg); border-radius: var(--radius-md); overflow: hidden; z-index: 1000; opacity: 0; visibility: hidden; transform: translateY(10px); transition: var(--transition); border: 1px solid var(--border-color); }
+.user-dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.auth-tabs { display: flex; background-color: var(--bg-light); border-bottom: 1px solid var(--border-color); }
+.tab-btn { flex: 1; padding: 12px; border: none; background: none; cursor: pointer; font-weight: 600; color: var(--text-muted); font-family: inherit; transition: var(--transition); }
+.tab-btn.active { background-color: var(--bg-main); color: var(--primary-color); border-bottom: 2px solid var(--primary-color); }
+.auth-panel { display: none; padding: 1.5rem; }
+.auth-panel.active { display: block; }
+.form-group { margin-bottom: 1rem; }
+.form-group input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); outline: none; transition: var(--transition); }
+.form-group input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.dropdown-item { display: block; padding: 12px 20px; font-weight: 500; font-size: 0.95rem; transition: background 0.2s; }
+.dropdown-item:hover { background-color: var(--bg-light); color: var(--primary-color); }
+
+/* =========================================
+   5. CAMPUS HUB CORE STYLES (SLIDER & PRODUCT)
+========================================= */
+.hero-slider { position: relative; margin-top: 70px; height: 70vh; min-height: 450px; overflow: hidden; background-color: #000; }
+.slider-container { height: 100%; width: 100%; position: relative; }
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.8s ease-in-out, transform 1.2s ease; display: flex; align-items: center; transform: scale(1.1); }
+.slide.active { opacity: 1; visibility: visible; transform: scale(1); }
+.slide-content { max-width: 600px; color: white; }
+.slide-content h1 { font-size: 3.5rem; font-weight: 800; margin: 1rem 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+
+.slider-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 10; transition: var(--transition); }
+.slider-nav:hover { background: var(--primary-color); }
+.slider-nav.prev { left: 20px; }
+.slider-nav.next { right: 20px; }
+
+.slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: var(--transition); }
+.dot.active { background: var(--primary-color); width: 30px; border-radius: 6px; }
+
+.filter-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-btn { padding: 0.5rem 1.25rem; border: 1px solid var(--border-color); background: white; border-radius: 999px; cursor: pointer; font-weight: 500; font-size: 0.9rem; transition: var(--transition); }
+.filter-btn.active, .filter-btn:hover { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.product-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-color); overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
+.product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--primary-color); }
+
+/* Hiệu ứng hình ảnh sản phẩm (Zoom & Overlay) */
+.product-img { position: relative; height: 200px; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.product-card:hover .product-img img { transform: scale(1.1); }
+.product-img::after { content: 'Xem chi tiết'; position: absolute; inset: 0; background: rgba(0,0,0,0.2); color: white; display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; font-weight: 600; }
+.product-card:hover .product-img::after { opacity: 1; }
+
+.product-badges { position: absolute; top: 12px; left: 12px; z-index: 10; }
+.badge { padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; color: white; text-transform: uppercase; }
+.badge-pass { background-color: var(--color-pass); }
+.badge-service { background-color: var(--color-service); }
+.badge-club { background-color: var(--color-review); }
+.badge-official { background-color: var(--color-official); }
+
+.product-info { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
+.product-seller { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.product-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.product-price { color: var(--primary-color); font-weight: 700; font-size: 1.15rem; }
+.rating { color: #fbbf24; font-size: 0.9rem; margin-top: 0.25rem; }
+
+/* --- Footer --- */
+.footer { background-color: #111827; color: #f3f4f6; padding-top: 4rem; margin-top: 5rem; border-top: 4px solid var(--primary-color); }
+.footer-container { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+.footer-col h4 { color: #ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; position: relative; }
+.footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 30px; height: 2px; background-color: var(--primary-color); }
+.footer-logo { font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem !important; }
+.footer-logo span { color: var(--primary-color); }
+.footer-col p { color: #9ca3af; font-size: 0.95rem; line-height: 1.6; }
+.footer-col ul li { margin-bottom: 0.75rem; }
+.footer-col ul a { color: #9ca3af; transition: var(--transition); }
+.footer-col ul a:hover { color: var(--primary-color); padding-left: 5px; }
+.contact-info p { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: #9ca3af; }
+.contact-info i { color: var(--primary-color); width: 20px; }
+.social-links { display: flex; gap: 12px; margin-top: 1.5rem; }
+.social-links a { width: 38px; height: 38px; background-color: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition); color: white; }
+.social-links a:hover { background-color: var(--primary-color); transform: translateY(-3px); }
+.footer-bottom { background-color: #0f172a; padding: 1.5rem 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.footer-bottom p { color: #6b7280; font-size: 0.85rem; }
+
+/* =========================================
+   6. ADMIN PANEL & FORM UI
+========================================= */
+.input-with-badge { position: relative; display: flex; align-items: center; }
+.input-with-badge input { padding-right: 60px; }
+.currency-badge { position: absolute; right: 15px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; pointer-events: none; }
+.price-preview { display: block; margin-top: 5px; color: var(--primary-color); font-weight: 500; }
+
+.size-selection-wrapper { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+.size-chip { cursor: pointer; }
+.size-chip input { display: none; }
+.size-chip span { display: inline-block; padding: 6px 15px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 500; transition: var(--transition); background: white; user-select: none; }
+.size-chip input:checked + span { background-color: var(--primary-color); border-color: var(--primary-color); color: white; }
+.size-chip:hover span { border-color: var(--primary-color); }
+
+/* =========================================
+   7. CART SIDEBAR & OVERLAY STYLES
+========================================= */
+.cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(2px); z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); }
+.cart-overlay.active { opacity: 1; visibility: visible; }
+
+.cart-sidebar { position: fixed; top: 0; right: -100%; width: 400px; max-width: 100vw; height: 100vh; background-color: var(--bg-main); z-index: 2001; box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.cart-sidebar.active { right: 0; }
+
+.cart-items::-webkit-scrollbar { width: 6px; }
+.cart-items::-webkit-scrollbar-thumb { background-color: var(--border-color); border-radius: 4px; }
+
+/* =========================================
+   8. UI COMPONENTS (TOAST NOTIFICATIONS)
+========================================= */
+.toast-container { position: fixed; top: 100px; right: 20px; z-index: 9999; }
+.toast {
+    background: white; color: var(--text-main); padding: 1rem 1.5rem;
+    border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--primary-color); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+    animation: slideIn 0.3s ease forwards;
+}
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.toast.hide { animation: slideOut 0.3s ease forwards; }
+@keyframes slideOut {
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+/* =========================================
+   9. RESPONSIVE DESIGN (LUÔN ĐẶT Ở CUỐI)
+========================================= */
+@media (max-width: 768px) {
+    .header-container { justify-content: flex-end; }
+    .mobile-menu-btn { display: block; order: 3; margin-left: 1rem; }
+    .header-actions { order: 2; }
+    .logo { position: absolute; left: 50%; transform: translateX(-50%); }
+
+    .nav-menu { position: absolute; top: 70px; left: 0; width: 100%; background-color: var(--bg-main); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-md); padding: 1.5rem; flex-direction: column; display: none; }
+    .nav-menu.active { display: block; }
+    .nav-menu ul { flex-direction: column; gap: 1.5rem; }
+
+    .mobile-search-wrapper { display: block; }
+    .header-actions .search-container { display: none; }
+
+    .hero-content h1 { font-size: 2.25rem; }
+    .section-padding { padding: 2.5rem 0; }
+
+    .footer-container { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+    .social-links, .contact-info p { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+    .cart-sidebar { width: 100%; }
+}

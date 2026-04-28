@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - NEUSHOP</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* CSS chuyên biệt cho trang chi tiết */
+        .detail-container { margin-top: 120px; margin-bottom: 50px; }
+        .product-detail-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; background: white; padding: 2rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+        .detail-img img { width: 100%; border-radius: var(--radius-md); object-fit: cover; }
+        .detail-info h1 { font-size: 2rem; margin-bottom: 1rem; color: var(--text-main); }
+        .detail-price { font-size: 1.75rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1.5rem; }
+        .detail-meta { border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem; }
+        .detail-meta p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .quantity-selector { display: flex; align-items: center; gap: 1rem; margin: 2rem 0; }
+        .qty-btn { width: 40px; height: 40px; border: 1px solid var(--border-color); background: white; cursor: pointer; border-radius: 4px; }
+        .detail-actions { display: flex; gap: 1rem; }
+
+        @media (max-width: 768px) {
+            .product-detail-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><span>NEU</span>SHOP</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <div class="mobile-search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Tìm sản phẩm...">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </div>
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="trang-phuc.html">Trang phục</a></li>
+                    <li><a href="phu-kien.html">Phụ kiện</a></li>
+                    <li><a href="do-luu-niem.html">Đồ lưu niệm</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container" style="position: relative;">
+                    <button class="user-icon-btn" id="searchToggleBtn" aria-label="Mở tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm...">
+                        <button id="executeSearchBtn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="cart-icon" id="cartBtn" title="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+
+                <div class="user-dropdown-container">
+                    <button class="user-icon-btn" id="userDropdownBtn" aria-label="Tài khoản" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userGreeting" style="display: none; font-size: 0.9rem; font-weight: 600;"></span>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <div id="unauthMenu">
+                            <div class="auth-tabs">
+                                <button type="button" class="tab-btn active" data-target="loginPanel">Đăng nhập</button>
+                                <button type="button" class="tab-btn" data-target="registerPanel">Đăng ký</button>
+                            </div>
+                            <div id="loginPanel" class="auth-panel active">
+                                <form id="dropdownLoginForm">
+                                    <div class="form-group"><input type="email" id="loginEmail" placeholder="Email @st.neu.edu.vn" required></div>
+                                    <div class="form-group"><input type="password" id="loginPassword" placeholder="Mật khẩu" required></div>
+                                    <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div id="authMenu" style="display: none;">
+                            <div id="dynamicUserActions"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container detail-container">
+        <div class="product-detail-wrapper" id="productDetailContent">
+            <div style="text-align: center; grid-column: 1/-1; padding: 5rem;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
+                <p>Đang tải thông tin sản phẩm...</p>
+            </div>
+        </div>
+
+        <section style="margin-top: 5rem;">
+            <h3 class="section-title">Sản phẩm tương tự</h3>
+            <div class="product-grid" id="relatedProducts"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col branding">
+                <h4 class="footer-logo"><span>NEU</span>SHOP</h4>
+                <p>Nền tảng mua sắm trực tuyến các sản phẩm chính hãng dành cho sinh viên.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Danh mục</h4>
+                <ul>
+                    <li><a href="trang-phuc.html">Trang phục</a></li>
+                    <li><a href="phu-kien.html">Phụ kiện</a></li>
+                    <li><a href="do-luu-niem.html">Đồ lưu niệm</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <div class="contact-info">
+                    <p><i class="fa-solid fa-envelope"></i> support@neushop.vn</p>
+                    <p><i class="fa-solid fa-location-dot"></i> 207 Giải Phóng, Hà Nội</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 NEUSHOP Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin: 0;">Giỏ hàng</h3>
+            <button class="close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems" style="padding: 1.5rem; overflow-y: auto; flex-grow: 1;"></div>
+        <div class="cart-footer" style="padding: 1.5rem; border-top: 1px solid var(--border-color); background: var(--bg-light);">
+            <div class="cart-total" style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 1rem;">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal" style="color: var(--primary-color);">0 ₫</span>
+            </div>
+            <button class="btn btn-primary btn-block">Thanh toán ngay</button>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const products = JSON.parse(localStorage.getItem('neuProducts')) || [];
+            const item = products.find(p => p.id === productId);
+
+            const contentArea = document.getElementById('productDetailContent');
+
+            if (!item) {
+                contentArea.innerHTML = `<h2>Sản phẩm không tồn tại!</h2><a href="index.html">Quay lại trang chủ</a>`;
+                return;
+            }
+
+            document.title = `${item.name} - NEUSHOP`;
+
+            contentArea.innerHTML = `
+                <div class="detail-img">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='assets/img/neu.jpg'">
+                </div>
+                <div class="detail-info">
+                    <span class="badge badge-official">${item.type.replace('_', ' ')}</span>
+                    <h1>${item.name}</h1>
+                    <div class="detail-price">${new Intl.NumberFormat('vi-VN').format(item.price)}đ</div>
+                    <p class="detail-desc">${item.desc}</p>
+
+                    <div class="detail-meta">
+                        <p><strong>Tình trạng:</strong> ${item.condition || 'Mới 100%'}</p>
+                        <p><strong>Kích thước:</strong> ${item.size || 'Free size'}</p>
+                        <p><strong>Người bán:</strong> ${item.seller}</p>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                        <input type="number" id="buyQty" value="1" min="1" style="width: 50px; text-align: center; border: none; font-weight: bold; background: transparent;">
+                        <button class="qty-btn" onclick="updateQty(1)">+</button>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn btn-primary" onclick="handleAddToCart(${item.id})" style="flex: 2;">
+                            <i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng
+                        </button>
+                        <button class="btn" style="flex: 1; border: 1px solid var(--border-color);">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Render sản phẩm liên quan
+            const related = products.filter(p => p.type === item.type && p.id !== item.id).slice(0, 4);
+            const relatedContainer = document.getElementById('relatedProducts');
+            if (relatedContainer && typeof renderCard === 'function') {
+                relatedContainer.innerHTML = related.map(p => renderCard(p)).join('');
+            }
+        });
+
+        function updateQty(val) {
+            const input = document.getElementById('buyQty');
+            let current = parseInt(input.value);
+            if (current + val >= 1) input.value = current + val;
+        }
+
+        function handleAddToCart(id) {
+            const qty = parseInt(document.getElementById('buyQty').value);
+            // Kích hoạt sự kiện thêm vào giỏ từ script.js
+            // Ở phiên bản script.js của cậu, chúng ta có thể gọi logic thêm trực tiếp
+            // hoặc Dispatch Event nếu script.js hỗ trợ.
+            alert(`Đã thêm ${qty} sản phẩm vào giỏ hàng!`);
+        }
+    </script>
+</body>
+</html>

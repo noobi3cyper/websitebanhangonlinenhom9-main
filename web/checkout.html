@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán - NEUSHOP</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .checkout-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; margin-top: 120px; margin-bottom: 50px; }
+        .summary-item { display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px dotted var(--border-color); padding-bottom: 10px; }
+        .summary-item img { width: 50px; height: 50px; border-radius: 4px; object-fit: cover; }
+        @media (max-width: 768px) { .checkout-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><span>NEU</span>SHOP</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <div class="mobile-search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Tìm sản phẩm...">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="pages/trang-phuc.html">Trang phục</a></li>
+                    <li><a href="pages/phu-kien.html">Phụ kiện</a></li>
+                    <li><a href="/pages/do-luu-niem.html">Đồ lưu niệm</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container" style="position: relative;">
+                    <button class="user-icon-btn" id="searchToggleBtn" aria-label="Mở tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm...">
+                        <button id="executeSearchBtn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="cart-icon" id="cartBtn" title="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+
+                <div class="user-dropdown-container">
+                    <button class="user-icon-btn" id="userDropdownBtn" aria-label="Tài khoản" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userGreeting" style="display: none; font-size: 0.9rem; font-weight: 600;"></span>
+                    </button>
+
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <div id="unauthMenu">
+                            <div class="auth-tabs">
+                                <button type="button" class="tab-btn active" data-target="loginPanel">Đăng nhập</button>
+                                <button type="button" class="tab-btn" data-target="registerPanel">Đăng ký</button>
+                            </div>
+
+                            <div id="loginPanel" class="auth-panel active">
+                                <form id="dropdownLoginForm">
+                                    <div class="form-group"><input type="email" id="loginEmail" placeholder="Email @st.neu.edu.vn" required></div>
+                                    <div class="form-group"><input type="password" id="loginPassword" placeholder="Mật khẩu" required></div>
+                                    <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+                                </form>
+                            </div>
+
+                            <div id="registerPanel" class="auth-panel">
+                                <form id="dropdownRegisterForm">
+                                    <div class="form-group"><input type="text" id="registerName" placeholder="Họ và tên / Khóa" required></div>
+                                    <div class="form-group"><input type="email" id="registerEmail" placeholder="Email sinh viên" required></div>
+                                    <div class="form-group"><input type="password" id="registerPassword" placeholder="Mật khẩu mới" required></div>
+                                    <button type="submit" class="btn btn-primary btn-block">Tạo tài khoản</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div id="authMenu" style="display: none;">
+                            <div id="dynamicUserActions"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-layout">
+        <section class="admin-card">
+            <div class="admin-card-title"><i class="fa-solid fa-address-card" style="color: var(--primary-color);"></i> Thông tin giao hàng</div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Họ và tên sinh viên</label>
+                    <input type="text" id="custName" placeholder="Nhập tên đầy đủ" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" id="custPhone" placeholder="09xxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm nhận hàng (Tại NEU)</label>
+                        <select id="deliveryPoint" required>
+                            <option value="Ký túc xá B10">Ký túc xá B10</option>
+                            <option value="Tòa A2 (Nhà Thế Kỷ)">Tòa A2 (Nhà Thế Kỷ)</option>
+                            <option value="Cổng Trần Đại Nghĩa">Cổng Trần Đại Nghĩa</option>
+                            <option value="Thư viện Phạm Văn Đồng">Thư viện Phạm Văn Đồng</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú đơn hàng (không bắt buộc)</label>
+                    <textarea id="orderNote" rows="2" placeholder="Ví dụ: Gọi mình sau 5h chiều nhé..."></textarea>
+                </div>
+
+                <div class="admin-card-title" style="margin-top: 2rem;"><i class="fa-solid fa-credit-card" style="color: var(--primary-color);"></i> Phương thức thanh toán</div>
+                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="radio" name="payment" value="COD" checked> Tiền mặt khi nhận hàng
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="radio" name="payment" value="Chuyển khoản"> Chuyển khoản (QR Code)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 2rem; padding: 1rem;">
+                    <i class="fa-solid fa-check-double"></i> XÁC NHẬN ĐẶT HÀNG
+                </button>
+            </form>
+        </section>
+
+        <aside class="admin-card" style="height: fit-content;">
+            <div class="admin-card-title"><i class="fa-solid fa-cart-shopping" style="color: var(--primary-color);"></i> Đơn hàng của bạn</div>
+            <div id="checkoutSummaryList">
+                </div>
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 2px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                    <span>Tổng thanh toán:</span>
+                    <span id="finalTotal" style="color: var(--primary-color);">0 ₫</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col branding">
+                <h4 class="footer-logo"><span>NEU</span>SHOP</h4>
+                <p>Nền tảng mua sắm trực tuyến các sản phẩm chính hãng dành cho sinh viên.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Danh mục sản phẩm</h4>
+                <ul>
+                    <li><a href="pages/trang-phuc.html">Trang phục NEU</a></li>
+                    <li><a href="pages/phu-kien.html">Phụ kiện & Tiện ích</a></li>
+                    <li><a href="pages/do-luu-niem.html">Quà lưu niệm</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Chính sách & Hỗ trợ</h4>
+                <div class="contact-info">
+                    <p><i class="fa-solid fa-envelope"></i> support@neushop.vn</p>
+                    <p><i class="fa-solid fa-location-dot"></i> 207 Giải Phóng, Đồng Tâm, Hà Nội</p>
+                    <p><i class="fa-solid fa-phone"></i> Hotline: 024 3628 0280</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 NEUSHOP E-Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; border-bottom: 1px solid var(--border-color);">
+            <h3 style="margin: 0;">Giỏ hàng của bạn</h3>
+            <button class="close-btn" id="closeCartBtn" aria-label="Đóng giỏ hàng" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems" style="padding: 1.5rem; overflow-y: auto; flex-grow: 1;"></div>
+        <div class="cart-footer" style="padding: 1.5rem; border-top: 1px solid var(--border-color); background: var(--bg-light);">
+            <div class="cart-total" style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 1rem; font-size: 1.1rem;">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal" style="color: var(--primary-color);">0 ₫</span>
+            </div>
+            <button class="btn btn-primary btn-block">Tiến hành Thanh toán</button>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/checkout.js"></script>
+</body>
+</html>

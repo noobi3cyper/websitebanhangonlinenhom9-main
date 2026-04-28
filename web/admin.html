@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUSHOP - ADMIN PANEL</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Tối ưu UX/UI riêng cho trang Admin */
+        body { background-color: #f3f4f6; }
+        .admin-header { background: #111827; color: white; padding: 1rem 0; margin-bottom: 2rem; }
+        .admin-header a { color: white; opacity: 0.8; transition: 0.2s; font-size: 0.9rem; }
+        .admin-header a:hover { opacity: 1; }
+
+        .admin-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .admin-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { font-weight: 600; margin-bottom: 8px; display: block; font-size: 0.9rem; color: #374151; }
+        .form-group select, .form-group input, .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); font-family: inherit; font-size: 0.95rem;
+        }
+
+        /* Table Styles */
+        .admin-table th, .admin-table td { border-bottom: 1px solid var(--border-color); }
+        .btn-icon { width: 32px; height: 32px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-edit { background: #dbeafe; color: #2563eb; margin-right: 5px; }
+        .btn-delete { background: #fee2e2; color: #ef4444; }
+        .btn-edit:hover { background: #2563eb; color: white; }
+        .btn-delete:hover { background: #ef4444; color: white; }
+        .editing-mode { border: 2px solid var(--primary-color) !important; background: #eff6ff; }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><span>NEU</span>SHOP</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <div class="mobile-search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Tìm sản phẩm...">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="pages/trang-phuc.html">Trang phục</a></li>
+                    <li><a href="pages/phu-kien.html">Phụ kiện</a></li>
+                    <li><a href="/pages/do-luu-niem.html">Đồ lưu niệm</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container" style="position: relative;">
+                    <button class="user-icon-btn" id="searchToggleBtn" aria-label="Mở tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm cần tìm...">
+                        <button id="executeSearchBtn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="cart-icon" id="cartBtn" title="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+
+                <div class="user-dropdown-container">
+                    <button class="user-icon-btn" id="userDropdownBtn" aria-label="Tài khoản" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userGreeting" style="display: none; font-size: 0.9rem; font-weight: 600;"></span>
+                    </button>
+
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <div id="unauthMenu">
+                            <div class="auth-tabs">
+                                <button type="button" class="tab-btn active" data-target="loginPanel">Đăng nhập</button>
+                                <button type="button" class="tab-btn" data-target="registerPanel">Đăng ký</button>
+                            </div>
+
+                            <div id="loginPanel" class="auth-panel active">
+                                <form id="dropdownLoginForm">
+                                    <div class="form-group"><input type="email" id="loginEmail" placeholder="Email @st.neu.edu.vn" required></div>
+                                    <div class="form-group"><input type="password" id="loginPassword" placeholder="Mật khẩu" required></div>
+                                    <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+                                </form>
+                            </div>
+
+                            <div id="registerPanel" class="auth-panel">
+                                <form id="dropdownRegisterForm">
+                                    <div class="form-group"><input type="text" id="registerName" placeholder="Họ và tên / Khóa" required></div>
+                                    <div class="form-group"><input type="email" id="registerEmail" placeholder="Email sinh viên" required></div>
+                                    <div class="form-group"><input type="password" id="registerPassword" placeholder="Mật khẩu mới" required></div>
+                                    <button type="submit" class="btn btn-primary btn-block">Tạo tài khoản</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div id="authMenu" style="display: none;">
+                            <div id="dynamicUserActions"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 1000px; padding-bottom: 5rem;">
+        <h2 style="margin-bottom: 1.5rem;">Hệ thống quản lý kho hàng</h2>
+
+        <form id="adminAddForm">
+            <input type="hidden" id="itemSeller" value="NEU Store">
+
+            <div class="admin-card">
+                <div class="admin-card-title"><i class="fa-solid fa-box-open" style="color: var(--primary-color);"></i> Thông tin cơ bản</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phân loại sản phẩm</label>
+                        <select id="itemType" required>
+                            <option value="TRANG_PHUC">Trang phục</option>
+                            <option value="PHU_KIEN">Phụ kiện</option>
+                            <option value="DO_LUU_NIEM">Đồ lưu niệm</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên sản phẩm</label>
+                        <input type="text" id="itemName" placeholder="VD: Áo khoác Bomber NEU K64" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title"><i class="fa-solid fa-tags" style="color: var(--primary-color);"></i> Phân loại & Thuộc tính</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mức giá (VNĐ)</label>
+                        <div class="input-with-badge">
+                            <input type="number" id="itemPrice" placeholder="VD: 250000" required>
+                            <span class="currency-badge">VNĐ</span>
+                        </div>
+                        <small class="price-preview" id="pricePreview">Số tiền: 0 ₫</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Kích thước (Size)</label>
+                        <div class="size-selection-wrapper">
+                            <label class="size-chip"><input type="checkbox" name="sizes" value="S"><span>S</span></label>
+                            <label class="size-chip"><input type="checkbox" name="sizes" value="M"><span>M</span></label>
+                            <label class="size-chip"><input type="checkbox" name="sizes" value="L"><span>L</span></label>
+                            <label class="size-chip"><input type="checkbox" name="sizes" value="XL"><span>XL</span></label>
+                            <label class="size-chip"><input type="checkbox" name="sizes" value="Free Size"><span>Free</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="admin-card-title"><i class="fa-solid fa-image" style="color: var(--primary-color);"></i> Hình ảnh & Mô tả</div>
+                <div class="form-group">
+                    <label>Link ảnh sản phẩm (URL)</label>
+                    <input type="url" id="itemImage" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label>Mô tả chi tiết</label>
+                    <textarea id="itemDesc" rows="4" placeholder="Nhập đặc điểm nổi bật của sản phẩm..." required></textarea>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: flex-end; margin-bottom: 3rem;">
+                <button type="reset" class="btn" style="background: white; border: 1px solid var(--border-color);">Nhập lại</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fa-solid fa-cloud-arrow-up"></i> Đăng Sản Phẩm</button>
+            </div>
+        </form>
+
+        <div class="admin-card">
+            <div class="admin-card-title">
+                <i class="fa-solid fa-list-check" style="color: var(--primary-color);"></i> Danh sách quản lý kho
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--bg-light); text-align: left;">
+                            <th style="padding: 12px; font-size: 0.85rem;">Sản phẩm</th>
+                            <th style="padding: 12px; font-size: 0.85rem;">Phân loại</th>
+                            <th style="padding: 12px; font-size: 0.85rem;">Giá tiền</th>
+                            <th style="padding: 12px; font-size: 0.85rem; text-align: center;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductList">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
